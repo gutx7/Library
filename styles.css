@@ -30,14 +30,57 @@ body {
 }
 
 .form-pop-up {
+  color: #FAF9F5;
+  background-color: #B5A89C;
   width: 40vh;
-  height: 325px;
+  height: 380px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 2px 2px 20px rgba(0, 0, 0, 0.208);
 }
 
 .new-book-form {
   display: flex;
   flex-direction: column;
   gap: 5px;
+}
+
+input {
+  background-color: #B5A89C;
+  border: solid 1px #FAF9F5;
+  border-radius: 4px;
+  height: 2rem;
+}
+
+input:focus {
+  outline: none;
+  padding-left: 6px;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-buttons {
+  background-color: #FAF9F5;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #9c938a;
+  border-radius: 5px;
+  cursor: pointer;
+  height: 45px;
+}
+
+.form-buttons:hover{
+  background-color: #f0efeb;
+}
+
+.new-book-close-btn {
+  width: 100%;
+  margin-top: 12px;
 }
 
 .book-grid {
