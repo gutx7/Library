@@ -22,7 +22,7 @@ function addBookToLibrary (title ,author ,pages ,read) {
 }
 
 addBookToLibrary('Harry Potter','JK rowling','589',true);
-addBookToLibrary('48 Laws of Power','Robert Greene','302', false);
+addBookToLibrary('The Alchemist','Paulo Coelho','302', false);
 
 const mainContainer = document.querySelector('.book-grid');
 const frag = document.createDocumentFragment();
