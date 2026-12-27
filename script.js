@@ -1,6 +1,6 @@
 const myLibrary = [];
 
-function Book(title ,author ,pages ,read ,id) {
+function Book (title ,author ,pages ,read ,id) {
   this.title = title;
   this.author = author;
   this.pages = pages;
@@ -8,7 +8,46 @@ function Book(title ,author ,pages ,read ,id) {
   this.id = id;
 }
 
-function addBookToLibrary(title ,author ,pages ,read) {
+function addBookToLibrary (title ,author ,pages ,read) {
   const newBook = new Book(title ,author ,pages ,read ,crypto.randomUUID());
   myLibrary.push(newBook);
+}
+
+addBookToLibrary('Harry Potter','JK rowling','589','read');
+addBookToLibrary('48 Laws of Power','Robert Greene','302','not read');
+
+const mainContainer = document.querySelector('.book-grid');
+const frag = document.createDocumentFragment();
+
+function displayBooks () {
+  for (let book of myLibrary) {
+    frag.append(createBookCard(book));
+  }
+  mainContainer.append(frag);
+}
+
+displayBooks();
+
+function createBookCard (book) {
+  const bookCard = document.createElement('div');
+    bookCard.className = 'book-card';
+
+    const bookCardTitle = document.createElement('h2');
+    bookCardTitle.className = 'book-title';
+    bookCardTitle.textContent = book.title;
+
+    const bookCardAuthor = document.createElement('p');
+    bookCardAuthor.className = 'book-author';
+    bookCardAuthor.textContent = book.author;
+
+    const bookCardPages = document.createElement('p');
+    bookCardPages.className = 'book-pages';
+    bookCardPages.textContent = book.pages;
+
+    const bookCardReadStatus = document.createElement('p');
+    bookCardReadStatus.className = 'book-read-status';
+    bookCardReadStatus.textContent = book.read;
+
+    bookCard.append(bookCardTitle ,bookCardAuthor ,bookCardPages ,bookCardReadStatus);
+    return bookCard;
 }
