@@ -119,9 +119,7 @@ input:focus {
   cursor: pointer;
 }
 
-.book-card-btn:hover{
-  background-color: #e6e5e2;
-}
+
 
 @media (max-width:600px) {
   .add-book-button {
@@ -129,5 +127,11 @@ input:focus {
   }
   .book-card {
     width: 100%;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .book-card-btn:hover {
+    background-color: #e6e5e2;
   }
 }
