@@ -64,9 +64,11 @@ const newBookPages = document.querySelector('#new-book-pages');
 const newBookReadStatus = document.querySelector('#new-book-read-status');
 
 function addBookBtn (event) {
-  addBookToLibrary(newBookTitle.value ,newBookAuthor.value ,newBookPages.value ,'read');
-  displayBooks();
-  dialog.close();
-  form.reset();
+  if (newBookTitle.value!='' && newBookAuthor.value!='' && newBookPages.value!='') {
+    addBookToLibrary(newBookTitle.value ,newBookAuthor.value ,newBookPages.value ,'read');
+    displayBooks();
+    dialog.close();
+    form.reset();
+  }
   event.preventDefault();
 }
