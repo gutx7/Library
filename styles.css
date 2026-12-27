@@ -122,3 +122,12 @@ input:focus {
 .book-card-btn:hover{
   background-color: #e6e5e2;
 }
+
+@media (max-width:600px) {
+  .add-book-button {
+    width: 42%;
+  }
+  .book-card {
+    width: 100%;
+  }
+}
