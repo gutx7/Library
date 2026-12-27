@@ -30,24 +30,24 @@ displayBooks();
 
 function createBookCard (book) {
   const bookCard = document.createElement('div');
-    bookCard.className = 'book-card';
+  bookCard.className = 'book-card';
 
-    const bookCardTitle = document.createElement('h2');
-    bookCardTitle.className = 'book-title';
-    bookCardTitle.textContent = book.title;
+  const bookCardTitle = document.createElement('h2');
+  bookCardTitle.className = 'book-title';
+  bookCardTitle.textContent = book.title;
 
-    const bookCardAuthor = document.createElement('p');
-    bookCardAuthor.className = 'book-author';
-    bookCardAuthor.textContent = book.author;
+  const bookCardAuthor = document.createElement('p');
+  bookCardAuthor.className = 'book-author';
+  bookCardAuthor.textContent = book.author;
 
-    const bookCardPages = document.createElement('p');
-    bookCardPages.className = 'book-pages';
-    bookCardPages.textContent = book.pages;
+  const bookCardPages = document.createElement('p');
+  bookCardPages.className = 'book-pages';
+  bookCardPages.textContent = book.pages;
 
-    const bookCardReadStatus = document.createElement('p');
-    bookCardReadStatus.className = 'book-read-status';
-    bookCardReadStatus.textContent = book.read;
+  const bookCardReadStatus = document.createElement('p');
+  bookCardReadStatus.className = 'book-read-status';
+  bookCardReadStatus.textContent = book.read;
 
-    bookCard.append(bookCardTitle ,bookCardAuthor ,bookCardPages ,bookCardReadStatus);
-    return bookCard;
+  bookCard.append(bookCardTitle ,bookCardAuthor ,bookCardPages ,bookCardReadStatus);
+  return bookCard;
 }
