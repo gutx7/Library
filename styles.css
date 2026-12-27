@@ -48,13 +48,14 @@ body {
 input {
   background-color: #B5A89C;
   border: solid 1px #FAF9F5;
+  color: #FAF9F5;
   border-radius: 4px;
   height: 2rem;
+  padding-left: 6px;
 }
 
 input:focus {
   outline: none;
-  padding-left: 6px;
 }
 
 .checkbox-container {
