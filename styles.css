@@ -31,11 +31,13 @@ body {
 
 .form-pop-up {
   width: 40vh;
+  height: 325px;
 }
 
 .new-book-form {
   display: flex;
   flex-direction: column;
+  gap: 5px;
 }
 
 .book-grid {

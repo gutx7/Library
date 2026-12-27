@@ -17,19 +17,20 @@
       <dialog id="form-pop-up" class="form-pop-up">
         <form class="new-book-form">
           <label for="new-book-title">Book Title: </label>
-          <input type="text" id="new-book-title">
+          <input type="text" id="new-book-title" required>
 
           <label for="new-book-author">Book Author: </label>
-          <input type="text" id="new-book-author">
+          <input type="text" id="new-book-author" required>
 
           <label for="new-book-pages">Number of Pages: </label>
-          <input type="number" id="new-book-author">
+          <input type="number" id="new-book-pages" required>
 
           <label for="new-book-read-status">Have you read it? 
             <input type="checkbox" id="new-book-read-status">
           </label>
+          <button type="submit" class="new-book-submit-btn">Submit</button>
         </form>
-        <button commandfor="form-pop-up" command="close">Close</button>
+        <button command="close" commandfor="form-pop-up" class="new-book-close-btn">Close</button>
       </dialog>
       <div class="book-grid">
       </div>

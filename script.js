@@ -23,6 +23,7 @@ function displayBooks () {
   for (let book of myLibrary) {
     frag.append(createBookCard(book));
   }
+  mainContainer.replaceChildren();
   mainContainer.append(frag);
 }
 
@@ -50,4 +51,22 @@ function createBookCard (book) {
 
   bookCard.append(bookCardTitle ,bookCardAuthor ,bookCardPages ,bookCardReadStatus);
   return bookCard;
+}
+
+const newBookSubmitBtn = document.querySelector('.new-book-submit-btn');
+newBookSubmitBtn.addEventListener('click' ,addBookBtn);
+
+const dialog = document.querySelector('.form-pop-up');
+const form = document.querySelector('.new-book-form');
+const newBookTitle = document.querySelector('#new-book-title');
+const newBookAuthor = document.querySelector('#new-book-author');
+const newBookPages = document.querySelector('#new-book-pages');
+const newBookReadStatus = document.querySelector('#new-book-read-status');
+
+function addBookBtn (event) {
+  addBookToLibrary(newBookTitle.value ,newBookAuthor.value ,newBookPages.value ,'read');
+  displayBooks();
+  dialog.close();
+  form.reset();
+  event.preventDefault();
 }
