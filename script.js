@@ -13,8 +13,8 @@ function addBookToLibrary (title ,author ,pages ,read) {
   myLibrary.push(newBook);
 }
 
-addBookToLibrary('Harry Potter','JK rowling','589','read');
-addBookToLibrary('48 Laws of Power','Robert Greene','302','not read');
+addBookToLibrary('Harry Potter','JK rowling','589',true);
+addBookToLibrary('48 Laws of Power','Robert Greene','302', false);
 
 const mainContainer = document.querySelector('.book-grid');
 const frag = document.createDocumentFragment();
@@ -47,7 +47,7 @@ function createBookCard (book) {
 
   const bookCardReadStatus = document.createElement('p');
   bookCardReadStatus.className = 'book-read-status';
-  bookCardReadStatus.textContent = book.read;
+  book.read === true ? bookCardReadStatus.textContent = 'Read' : bookCardReadStatus.textContent = 'Not Read';
 
   bookCard.append(bookCardTitle ,bookCardAuthor ,bookCardPages ,bookCardReadStatus);
   return bookCard;
@@ -65,7 +65,7 @@ const newBookReadStatus = document.querySelector('#new-book-read-status');
 
 function addBookBtn (event) {
   if (newBookTitle.value!='' && newBookAuthor.value!='' && newBookPages.value!='') {
-    addBookToLibrary(newBookTitle.value ,newBookAuthor.value ,newBookPages.value ,'read');
+    addBookToLibrary(newBookTitle.value ,newBookAuthor.value ,newBookPages.value ,newBookReadStatus.checked);
     displayBooks();
     dialog.close();
     form.reset();
