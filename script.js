@@ -8,6 +8,14 @@ function Book (title ,author ,pages ,read ,id) {
   this.id = id;
 }
 
+Book.prototype.changeReadStatus = function () {
+  if (this.read === true) {
+    this.read = false ;
+  } else {
+    this.read = true ;
+  }
+}
+
 function addBookToLibrary (title ,author ,pages ,read) {
   const newBook = new Book(title ,author ,pages ,read ,crypto.randomUUID());
   myLibrary.push(newBook);
@@ -45,10 +53,10 @@ function createBookCard (book) {
   const bookCardPages = document.createElement('p');
   bookCardPages.className = 'book-pages';
   bookCardPages.textContent = `Number of Pages : ${book.pages}`;
-
+  
   const bookCardReadStatus = document.createElement('p');
   bookCardReadStatus.className = 'book-read-status';
-  book.read === true ? bookCardReadStatus.textContent = 'Read' : bookCardReadStatus.textContent = 'Not Read';
+  book.read === true ? bookCardReadStatus.textContent = 'Already read' : bookCardReadStatus.textContent = 'Not read yet';
 
   const bookCardRemoveBtn = document.createElement('button');
   bookCardRemoveBtn.textContent = 'Remove';
@@ -59,9 +67,17 @@ function createBookCard (book) {
     if (index !== -1) myLibrary.splice(index, 1);
     const el = document.querySelector(`[data-id='${bookCardRemoveBtn.getAttribute('data-id')}']`);
     el.remove();
-  })
+  });
 
-  bookCard.append(bookCardTitle ,bookCardAuthor ,bookCardPages ,bookCardReadStatus ,bookCardRemoveBtn);
+  const bookCardChangeReadStatus = document.createElement('button');
+  book.read === true ? bookCardChangeReadStatus.textContent = 'Mark as unread' : bookCardChangeReadStatus.textContent = 'Mark as read';
+  bookCardChangeReadStatus.addEventListener('click', () => {
+     book.changeReadStatus();
+     book.read === true ? bookCardChangeReadStatus.textContent = 'Mark as unread' : bookCardChangeReadStatus.textContent = 'Mark as read';
+     book.read === true ? bookCardReadStatus.textContent = 'Already read' : bookCardReadStatus.textContent = 'Not read yet';
+  });
+
+  bookCard.append(bookCardTitle ,bookCardAuthor ,bookCardPages ,bookCardReadStatus ,bookCardRemoveBtn ,bookCardChangeReadStatus);
   return bookCard;
 }
 
@@ -83,8 +99,4 @@ function addBookBtn (event) {
     form.reset();
   }
   event.preventDefault();
-}
-
-function removeBook (bookCardRemoveBtnGlobal) {
-  
 }
