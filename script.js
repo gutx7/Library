@@ -43,25 +43,21 @@ function createBookCard (book) {
   bookCard.className = 'book-card';
 
   const bookCardTitle = document.createElement('h2');
-  bookCardTitle.className = 'book-title';
   bookCardTitle.textContent = book.title;
 
   const bookCardAuthor = document.createElement('p');
-  bookCardAuthor.className = 'book-author';
   bookCardAuthor.textContent = `Author : ${book.author}`;
 
   const bookCardPages = document.createElement('p');
-  bookCardPages.className = 'book-pages';
   bookCardPages.textContent = `Number of Pages : ${book.pages}`;
   
   const bookCardReadStatus = document.createElement('p');
-  bookCardReadStatus.className = 'book-read-status';
   book.read === true ? bookCardReadStatus.textContent = 'Already read' : bookCardReadStatus.textContent = 'Not read yet';
 
   const bookCardRemoveBtn = document.createElement('button');
   bookCardRemoveBtn.textContent = 'Remove';
   bookCardRemoveBtn.setAttribute('data-id',book.id);
-  bookCardRemoveBtn.className = 'book-card-remove-btn';
+  bookCardRemoveBtn.className = 'book-card-btn';
   bookCardRemoveBtn.addEventListener('click', () => {
     const index = myLibrary.findIndex(u => u.id === bookCardRemoveBtn.getAttribute('data-id'));
     if (index !== -1) myLibrary.splice(index, 1);
@@ -70,6 +66,7 @@ function createBookCard (book) {
   });
 
   const bookCardChangeReadStatus = document.createElement('button');
+  bookCardChangeReadStatus.className = 'book-card-btn';
   book.read === true ? bookCardChangeReadStatus.textContent = 'Mark as unread' : bookCardChangeReadStatus.textContent = 'Mark as read';
   bookCardChangeReadStatus.addEventListener('click', () => {
      book.changeReadStatus();
