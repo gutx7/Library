@@ -31,6 +31,7 @@ displayBooks();
 
 function createBookCard (book) {
   const bookCard = document.createElement('div');
+  bookCard.setAttribute('data-id',book.id);
   bookCard.className = 'book-card';
 
   const bookCardTitle = document.createElement('h2');
@@ -39,17 +40,28 @@ function createBookCard (book) {
 
   const bookCardAuthor = document.createElement('p');
   bookCardAuthor.className = 'book-author';
-  bookCardAuthor.textContent = book.author;
+  bookCardAuthor.textContent = `Author : ${book.author}`;
 
   const bookCardPages = document.createElement('p');
   bookCardPages.className = 'book-pages';
-  bookCardPages.textContent = book.pages;
+  bookCardPages.textContent = `Number of Pages : ${book.pages}`;
 
   const bookCardReadStatus = document.createElement('p');
   bookCardReadStatus.className = 'book-read-status';
   book.read === true ? bookCardReadStatus.textContent = 'Read' : bookCardReadStatus.textContent = 'Not Read';
 
-  bookCard.append(bookCardTitle ,bookCardAuthor ,bookCardPages ,bookCardReadStatus);
+  const bookCardRemoveBtn = document.createElement('button');
+  bookCardRemoveBtn.textContent = 'Remove';
+  bookCardRemoveBtn.setAttribute('data-id',book.id);
+  bookCardRemoveBtn.className = 'book-card-remove-btn';
+  bookCardRemoveBtn.addEventListener('click', () => {
+    const index = myLibrary.findIndex(u => u.id === bookCardRemoveBtn.getAttribute('data-id'));
+    if (index !== -1) myLibrary.splice(index, 1);
+    const el = document.querySelector(`[data-id='${bookCardRemoveBtn.getAttribute('data-id')}']`);
+    el.remove();
+  })
+
+  bookCard.append(bookCardTitle ,bookCardAuthor ,bookCardPages ,bookCardReadStatus ,bookCardRemoveBtn);
   return bookCard;
 }
 
@@ -71,4 +83,8 @@ function addBookBtn (event) {
     form.reset();
   }
   event.preventDefault();
+}
+
+function removeBook (bookCardRemoveBtnGlobal) {
+  
 }
