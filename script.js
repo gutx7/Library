@@ -1,19 +1,23 @@
 const myLibrary = [];
 
-function Book (title ,author ,pages ,read ,id) {
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-  this.id = id;
-}
+class Book {
 
-Book.prototype.changeReadStatus = function () {
-  if (this.read === true) {
-    this.read = false ;
-  } else {
-    this.read = true ;
+  constructor (title ,author ,pages ,read ,id) {
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+    this.id = id;
   }
+
+  changeReadStatus () {
+    if (this.read === true) {
+      this.read = false ;
+    } else {
+      this.read = true ;
+    }
+  }
+
 }
 
 function addBookToLibrary (title ,author ,pages ,read) {
